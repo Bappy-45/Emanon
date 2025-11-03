@@ -1,0 +1,1882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Emanon Institute — Accelerate Your Future</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta name="theme-color" content="#0f4d6b">
+
+  <style>
+    :root {
+      --primary: #45749B;
+      --primary-2: #45749B;
+      --accent: #f59e0b;
+      --muted: #64748b;
+      --bg: #f8fafc;
+      --dark: #0b2533;
+      --card-shadow: 0 8px 24px rgba(8,20,30,0.06);
+      --glass: rgba(255,255,255,0.7);
+      --radius: 12px;
+      --transition: 0.5s ease;
+    }
+    
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color: var(--dark);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* Container */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header - COMPLETELY FIXED */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255,255,255,0.98);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 2px 10px rgba(8,20,30,0.1);
+      z-index: 1100;
+      padding: 0;
+      height: 70px;
+    }
+    
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+      height: 70px;
+    }
+    
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      font-family: "Montserrat", sans-serif;
+      text-decoration: none;
+    }
+    
+    .brand img { 
+      height: 35px; 
+      width: auto; 
+    }
+    
+    .brand span {
+      font-size: 1.2rem;
+    }
+    
+    /* Desktop Navigation */
+    .desktop-nav {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+    }
+    
+    .desktop-nav a {
+      color: var(--dark);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    
+    .desktop-nav a:hover { color: var(--primary-2); }
+    
+    .cta-btna{
+      background: #fff;
+      color: #0F4D6B;
+      padding: 10px 18px;
+      border-radius: 30px;
+      transition: 0.5s;
+      border-top-right-radius: 0;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 22px;
+      box-shadow: 0 4px 12px rgba(15,77,107,0.12);
+    }
+    .cta-btn {
+      background: #0F4D6B;
+      color: white;
+      padding: 10px 18px;
+      border-radius: 30px;
+      transition: 0.5s;
+      border-top-right-radius: 0;
+      text-decoration: none;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(15,77,107,0.12);
+    }
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      border-top-right-radius: 30px;
+    }
+    .cta-btna:hover {
+      transform: translateY(-2px);
+      border-top-right-radius: 30px;
+    }
+    .apply{
+       background: #fff;
+      color: #0F4D6B;
+      padding: 13px 40px;
+      transition: 0.5s;
+      text-decoration: none;
+      font-weight: 900;
+      box-shadow: 0 8px 20px rgba(15,77,107,0.12);
+      border: none;
+      margin-top: 30px;
+      cursor: pointer;
+      font-size: 18px;
+      border-radius: 30px;
+    }
+    .apply:hover{
+      border-top-right-radius: 0px;
+    }
+
+    /* Mobile Navigation - FIXED */
+    .hamburger {
+      display: none;
+      background: none;
+      border: 0;
+      font-size: 24px;
+      color: var(--dark);
+      cursor: pointer;
+      z-index: 1101;
+      padding: 8px;
+    }
+    
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      top: 70px;
+      background: white;
+      padding: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      z-index: 1099;
+      flex-direction: column;
+    }
+    
+    .mobile-nav.active {
+      display: flex;
+    }
+    
+    .mobile-nav a {
+      display: block;
+      padding: 15px 0;
+      color: var(--dark);
+      font-weight: 600;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+      text-decoration: none;
+      font-size: 1.1rem;
+    }
+    
+    .mobile-nav a:last-child { border-bottom: none; }
+
+    /* Hero - FIXED FOR MOBILE */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      margin-top: 70px;
+      background:
+        linear-gradient(180deg, rgba(15,77,107,0.65) 0%, rgba(10,52,73,0.65) 100%),
+        url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat;
+      color: #fff;
+      text-align: center;
+    }
+    
+    .hero .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      text-align: center;
+    }
+    
+    .hero-content { 
+      max-width: 100%; 
+      text-align: center;
+    }
+    
+    .hero h1 {
+      font-family: "Montserrat", sans-serif;
+      font-size: 2.2rem;
+      margin: 0 0 20px;
+      line-height: 1.2;
+    }
+    
+    .hero p {
+      margin: 0 0 30px;
+      font-size: 1.1rem;
+      opacity: 0.95;
+      line-height: 1.6;
+    }
+    
+    .hero-actions {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    
+    .btn-ghosta {
+      background: #0F4D6B;
+      border: 2px solid rgba(255,255,255,0.3);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+    
+    .btn-ghosta:hover { 
+      background: rgba(255,255,255,0.1); 
+      transform: translateY(-2px);
+    }
+
+    /* Benefits - FIXED FOR MOBILE */
+     section { padding: 72px 0; }
+    
+    h2.section-title {
+      font-family: "Montserrat", sans-serif;
+      font-size: 2rem;
+      margin: 0 0 12px;
+      text-align: center;
+    }
+    
+    .section-sub {
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    /* Benefits */
+    .beni-container {
+        background-color: #45749B;
+      max-width: 100%;
+      margin: 0 auto;
+      text-align: center;
+      padding: 60px 20px;
+    }
+    
+    .beni-container h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    
+    .beni-lead {
+      margin-bottom: 36px;
+      color: #fff;
+      font-size: 16px;
+    }
+    
+    .beni-cards {
+        margin: auto;
+        width: 70%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+    
+    @media (max-width: 880px) {
+      .beni-cards { grid-template-columns: repeat(2, 1fr); }
+    }
+    
+    @media (max-width: 560px) {
+      .beni-cards { grid-template-columns: 1fr; }
+    }
+    
+    .beni-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 24px 18px 28px;
+      box-shadow: 0 10px 20px rgba(11,35,48,0.06);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      transition: transform .22s ease, box-shadow .22s ease;
+    }
+    
+    .beni-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 36px rgba(11,35,48,0.08);
+    }
+    
+    .beni-icon-wrap {
+      width: 100%;
+      height: 180px;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    
+    .beni-icon-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    
+    .beni-card h3 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      color: #0b2330;
+    }
+    
+    .beni-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+      max-width: 320px;
+    }
+    /* Why Emanon Institute Section - FIXED */
+    #why {
+      padding: 80px 0;
+      background: linear-gradient(rgba(15, 77, 107, 0.85), rgba(15, 77, 107, 0.85)), 
+                 url('https://images.unsplash.com/photo-1508780709619-79562169bc64?auto=format&fit=crop&w=1950&q=80') no-repeat center center/cover;
+      color: white;
+    }
+    
+    #why h2.section-title { color: white; }
+    #why .section-sub { color: rgba(255,255,255,0.8); }
+    
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+    
+    .why-card {
+      text-align: center;
+      padding: 40px 20px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(5px);
+      border: 1px solid rgba(255,255,255,0.1);
+      transition: transform 0.3s ease;
+    }
+    
+    .why-card:hover { transform: translateY(-5px); }
+    
+    .why-card img {
+      margin-bottom: 20px;
+      width: 60px;
+      height: 60px;
+      filter: brightness(0) invert(1);
+    }
+    
+    .why-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 15px;
+      color: white;
+    }
+    
+    .why-card p {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.9);
+      line-height: 1.6;
+    }
+
+    /* Courses - FIXED */
+    #courses { 
+      background: linear-gradient(to bottom, #45749B, #cad4e0); 
+      padding: 80px 0;
+    }
+    
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    
+    .course {
+      background: white;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .course:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 28px rgba(8,20,30,0.1);
+    }
+    
+    .course img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+    }
+    
+    .course-content { padding: 20px; }
+    
+    .course h3 {
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+    
+    .course p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    
+    .course-rating {
+      color: #f59e0b;
+      margin-top: 8px;
+      font-size: 0.9rem;
+    }
+    
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      margin-top: 20px;
+      transition: all 0.3s ease;
+    }
+    
+    .btn:hover {
+      background: var(--primary-2);
+      transform: translateY(-2px);
+    }
+
+    /* Apply / CTA - FIXED */
+    #apply {
+      padding: 80px 0;
+      position: relative;
+      background: 
+        linear-gradient(rgba(15, 77, 107, 0.85), rgba(15, 77, 107, 0.9)),
+        url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      color: white;
+      overflow: hidden;
+      margin-top: 0;
+    }
+    
+    .apply-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .apply-content { padding-right: 20px; }
+    
+    .apply-content h2 {
+      font-family: "Montserrat", sans-serif;
+      font-size: 2.2rem;
+      margin: 0 0 15px;
+      color: white;
+    }
+    
+    .apply-content p {
+      font-size: 1.05rem;
+      opacity: 0.9;
+      margin-bottom: 25px;
+    }
+    
+    .steps-container {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+    
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+    }
+    
+    .step-number {
+      background: var(--accent);
+      color: white;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+    
+    .step-content { flex: 1; }
+    
+    .step-content h4 {
+      margin: 0 0 5px;
+      font-size: 1.05rem;
+    }
+    
+    .step-content p {
+      margin: 0;
+      font-size: 0.95rem;
+      opacity: 0.85;
+    }
+    
+    .apply-form-container {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 30px;
+      border-radius: var(--radius);
+      box-shadow: var(--card-shadow);
+      backdrop-filter: blur(10px);
+    }
+    
+    .form-header {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+    
+    .form-header h3 {
+      color: var(--primary);
+      margin: 0 0 8px;
+      font-size: 1.4rem;
+    }
+    
+    .form-header p {
+      color: var(--muted);
+      margin: 0;
+      font-size: 0.95rem;
+    }
+    
+    .form-group { margin-bottom: 18px; }
+    
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+    
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #e6eef5;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: inherit;
+      transition: all 0.3s ease;
+    }
+    
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15,77,107,0.1);
+    }
+    
+    .submit-btn {
+      background: var(--primary);
+      color: white;
+      padding: 14px 20px;
+      border-radius: 8px;
+      border: 0;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 100%;
+      font-size: 1rem;
+    }
+    
+    .submit-btn:hover {
+      background: var(--primary-2);
+      transform: translateY(-2px);
+    }
+    
+    #quickApplyMsg {
+      margin-top: 15px;
+      padding: 10px;
+      border-radius: 6px;
+      text-align: center;
+      display: none;
+    }
+    
+    .success {
+      background: #f0fff4;
+      color: #2d7d32;
+      border: 1px solid #c8e6c9;
+    }
+    
+    .error {
+      background: #ffebee;
+      color: #c62828;
+      border: 1px solid #ffcdd2;
+    }
+    
+    .support-note {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    
+    .support-note a {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    /* Testimonials - FIXED */
+    #testimonials {
+      padding: 80px 0;
+      background: linear-gradient(to bottom, #f1f5f9, #e2e8f0);
+    }
+    
+    .testimonials-container { 
+      position: relative; 
+      overflow: hidden; 
+      width: 100%;
+    }
+    
+    .testimonials-track {
+      display: flex;
+      gap: 20px;
+      transition: transform 0.6s ease;
+    }
+    
+    .testimonial-card {
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--card-shadow);
+      padding: 30px;
+      flex: 0 0 calc(33.333% - 13.33px);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+    }
+    
+    .testimonial-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(8,20,30,0.1);
+    }
+    
+    .testimonial-text {
+      font-style: italic;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+    
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      margin-top: auto;
+    }
+    
+    .author-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-right: 15px;
+      border: 3px solid var(--accent);
+    }
+    
+    .author-info h4 { margin: 0; font-weight: 700; color: var(--primary); }
+    .author-info p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+    
+    /* Controls */
+    .testimonial-controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      margin-top: 40px;
+    }
+    
+    .carousel-btn {
+      background: var(--primary);
+      color: #fff;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 4px 10px rgba(15,77,107,0.2);
+      transition: all 0.3s ease;
+    }
+    
+    .carousel-btn:hover {
+      background: var(--primary-2);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(15,77,107,0.3);
+    }
+    
+    .carousel-dots {
+      display: flex;
+      gap: 10px;
+    }
+    
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #ccc;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .dot.active {
+      background: var(--primary);
+      transform: scale(1.2);
+    }
+
+    /* FAQ - FIXED */
+    .faq-container {
+      max-width: 800px;
+      margin: 80px auto;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+    }
+    
+    .faq-header {
+      background: linear-gradient(135deg, #2c3e50, #1a2530);
+      color: #fff;
+      padding: 30px;
+      text-align: center;
+    }
+    
+    .faq-header h2 {
+      font-size: 2rem;
+      font-weight: 700;
+    }
+    
+    .faq-content { padding: 30px; }
+    
+    .faq-intro {
+      margin-bottom: 30px;
+      text-align: center;
+    }
+    
+    .faq-intro p {
+      font-size: 1.1rem;
+      color: #666;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    .faq-list { display: grid; gap: 20px; }
+    
+    .faq-item {
+      border: 1px solid #e9ecef;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #f8f9fa;
+    }
+    
+    .faq-question {
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: #2c3e50;
+    }
+    
+    .faq-question i {
+      font-size: 1.2rem;
+      color: #2c3e50;
+      transition: transform 0.3s;
+    }
+    
+    .faq-item.active .faq-question i { transform: rotate(180deg); }
+    
+    .faq-answer {
+      padding: 0 20px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      color: #555;
+      line-height: 1.7;
+    }
+    
+    .faq-item.active .faq-answer {
+      padding: 0 20px 20px 20px;
+      max-height: 500px;
+    }
+    
+    .faq-contact-section {
+      background: #f8f9fa;
+      border-radius: 8px;
+      padding: 25px;
+      margin-top: 30px;
+      text-align: center;
+      border: 1px solid #e9ecef;
+    }
+    
+    .faq-contact-section h3 {
+      color: #2c3e50;
+      margin-bottom: 15px;
+    }
+    
+    .faq-contact-section p {
+      margin-bottom: 20px;
+      color: #555;
+    }
+    
+    .faq-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #2c3e50;
+      color: white;
+      padding: 12px 25px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+    
+    .faq-btn i { margin-right: 8px; }
+    
+    .faq-btn:hover {
+      background: #1a2530;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Contact - FIXED */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 28px;
+      align-items: start;
+      margin-top: 30px;
+    }
+
+    .card {
+      background: white;
+      padding: 28px;
+      border-radius: 12px;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.07);
+    }
+
+    .contact-form {
+      background: white;
+      padding: 28px;
+      border-radius: 12px;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.07);
+    }
+
+    label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 6px;
+      color: #0C2E4E;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #e6eef5;
+      border-radius: 8px;
+      font-size: 1rem;
+      margin-bottom: 12px;
+      font-family: inherit;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #0F4D6B;
+      box-shadow: 0 0 0 3px rgba(15,77,107,0.1);
+    }
+
+    button[type="submit"] {
+      background: #0F4D6B;
+      color: white;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 0;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 10px;
+      transition: .3s;
+    }
+
+    button[type="submit"]:hover {
+      background: #13658C;
+    }
+
+    /* Footer - FIXED */
+    footer {
+      background: var(--dark);
+      color: #e6eef5;
+      padding: 40px 0;
+    }
+    
+    .footer-content {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    
+    .footer-about {
+      flex: 1;
+      min-width: 220px;
+    }
+    
+    .footer-links {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    
+    footer a {
+      color: inherit;
+      text-decoration: none;
+      opacity: 0.95;
+      transition: opacity 0.3s ease;
+    }
+    
+    footer a:hover { opacity: 1; }
+    
+    .small { font-size: 0.92rem; color: #c8d9e6; }
+
+    /* Utilities */
+    .center { text-align: center; }
+    .muted { color: var(--muted); }
+
+    /* Sections */
+    section { padding: 80px 0; }
+    
+    h2.section-title {
+      font-family: "Montserrat", sans-serif;
+      font-size: 2rem;
+      margin: 0 0 12px;
+      text-align: center;
+    }
+    
+    .section-sub {
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 36px;
+      font-size: 1.1rem;
+    }
+
+    /* Final CTA */
+    .final-cta {
+      padding: 54px 0;
+      background: linear-gradient(90deg, var(--primary), var(--primary-2));
+      color: white;
+    }
+
+    /* Responsive Design - COMPLETE FIX */
+    @media (max-width: 1024px) {
+      .beni-cards { 
+        grid-template-columns: repeat(2, 1fr); 
+        width: 90%;
+      }
+      
+      .testimonial-card { 
+        flex: 0 0 calc(50% - 10px); 
+      }
+      
+      .footer-links {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    @media (max-width: 768px) {
+      /* Hide desktop nav, show mobile menu */
+      .desktop-nav { display: none; }
+      .hamburger { display: block; }
+      
+      /* Hero adjustments */
+      .hero {
+        min-height: 80vh;
+        margin-top: 70px;
+      }
+      
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+      
+      .hero p {
+        font-size: 1rem;
+      }
+      
+      .hero-actions {
+        flex-direction: column;
+        width: 100%;
+        max-width: 300px;
+      }
+      
+      .hero-actions a {
+        width: 100%;
+        text-align: center;
+      }
+      
+      /* Benefits adjustments */
+      .beni-cards { 
+        grid-template-columns: 1fr; 
+        width: 100%;
+        max-width: 400px;
+        margin: 0 auto;
+      }
+      
+      .beni-container h1 {
+        font-size: 1.8rem;
+      }
+      
+      .beni-lead {
+        font-size: 1rem;
+      }
+      
+      /* Apply button adjustments */
+      .apply {
+        padding: 12px 30px;
+        font-size: 16px;
+      }
+      
+      /* Fix header CTA button */
+      .header-inner .cta-btn {
+        display: none;
+      }
+      
+      /* Apply section */
+      .apply-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      
+      .apply-content {
+        padding-right: 0;
+        text-align: center;
+      }
+      
+      /* Testimonials */
+      .testimonial-card {
+        flex: 0 0 100%;
+      }
+      
+      /* Contact */
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      /* Footer */
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .footer-links {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      
+      /* FAQ */
+      .faq-header h2 {
+        font-size: 1.5rem;
+      }
+      
+      .faq-question {
+        padding: 15px;
+        font-size: 1rem;
+      }
+      
+      .faq-content {
+        padding: 20px;
+      }
+      
+      /* Sections */
+      section {
+        padding: 60px 0;
+      }
+      
+      .section-title {
+        font-size: 1.8rem;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 1.6rem;
+      }
+      
+      .hero p {
+        font-size: 0.95rem;
+      }
+      
+      .beni-container {
+        padding: 40px 15px;
+      }
+      
+      .beni-container h1 {
+        font-size: 1.6rem;
+      }
+      
+      .beni-card {
+        padding: 20px 15px;
+      }
+      
+      .beni-card h3 {
+        font-size: 1.2rem;
+      }
+      
+      .header-inner {
+        padding: 0 15px;
+      }
+      
+      .brand img {
+        height: 30px;
+      }
+      
+      .brand span {
+        font-size: 1rem;
+      }
+      
+      .apply-content h2 {
+        font-size: 1.8rem;
+      }
+      
+      .carousel-btn {
+        width: 45px;
+        height: 45px;
+      }
+      
+      .testimonial-card {
+        padding: 20px;
+      }
+      
+      .section-title {
+        font-size: 1.6rem;
+      }
+      
+      .final-cta .container {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header - FIXED -->
+  <header>
+    <div class="header-inner container">
+      <a href="#" class="brand">
+        <img src="https://emanoninstitute.com/uploads/school_content/logo/1690448485-101983081464c23265f41b3!front_logo-63996e494b0435.84644656.png" alt="Emanon Institute Logo">
+      </a>
+
+      <nav class="desktop-nav">
+        <a href="#benefits">Benefits</a>
+        <a href="#courses">Courses</a>
+        <a href="#why">Why</a>
+        <a href="#apply">Apply</a>
+        <a href="#testimonials">Stories</a>
+        <a href="#contact">Contact</a>
+        
+      </nav>
+<a href="https://emanoninstitute.org/courses/" class="cta-btn" style="color: #fff;">Apply Now</a>
+      <button class="hamburger" aria-expanded="false" aria-controls="mobileNav">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+
+    <!-- Mobile nav -->
+    <div id="mobileNav" class="mobile-nav">
+      <a href="#benefits">Benefits</a>
+      <a href="#courses">Courses</a>
+      <a href="#why">Why Emanon</a>
+      <a href="#apply">Apply</a>
+      <a href="#testimonials">Stories</a>
+      <a href="#contact">Contact</a>
+      <a href="https://emanoninstitute.org/courses/" class="cta-btn" style="margin-top: 15px; text-align: center;">Apply Now</a>
+    </div>
+  </header>
+
+  <!-- HERO - FIXED -->
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <h1>Build your future —<br>Tuition-free and career-ready programs</h1>
+          <p>Join Accelerate High School Program: expert instructors, flexible schedules, and real career outcomes.</p>
+          <div class="hero-actions">
+            <a class="cta-btna" href="https://emanoninstitute.org/student-registration/">Apply — It's free</a>
+            <a class="btn-ghosta" href="https://emanoninstitute.org/courses/">Explore courses</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENEFITS - FIXED -->
+    <section class="beni-container" id="benefits">
+      <h1>Why Choose Emanon Institute</h1>
+      <p class="beni-lead">Accessible, flexible, and career-focused education built for your future.</p>
+
+      <div class="beni-cards">
+        <!-- Card 1 -->
+        <div class="beni-card">
+          <div class="beni-icon-wrap">
+            <img src="https://images.pexels.com/photos/8199596/pexels-photo-8199596.jpeg?auto=compress&cs=tinysrgb&w=600&h=400" alt="Tuition Free Programs">
+          </div>
+          <h3>Tuition-Free Programs</h3>
+          <p>No cost for eligible learners — focus on learning, not expenses.</p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="beni-card">
+          <div class="beni-icon-wrap">
+            <img src="https://images.pexels.com/photos/5905709/pexels-photo-5905709.jpeg?auto=compress&cs=tinysrgb&w=600&h=400" alt="Flexible Learning">
+          </div>
+          <h3>Flexible Learning</h3>
+          <p>Hybrid options with online & on-site classes to fit your life.</p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="beni-card">
+          <div class="beni-icon-wrap">
+            <img src="https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg?auto=compress&cs=tinysrgb&w=600&h=400" alt="Career-Focused">
+          </div>
+          <h3>Career-Focused</h3>
+          <p>Strong industry connections and career coaching to help you succeed.</p>
+        </div>
+      </div>
+
+      <button class="apply" onclick="window.location.href='https://emanoninstitute.org/student-registration/' ">Apply Now</button>
+
+    </section>
+    <!-- Why Emanon Institute Section - FIXED -->
+    <section id="why">
+      <div class="container">
+        <h2 class="section-title">Why Emanon Institute?</h2>
+        <p class="section-sub">Our unique approach sets us apart from traditional education</p>
+        
+        <div class="why-grid">
+          <div class="why-card">
+            <img src="https://cdn-icons-png.flaticon.com/512/2910/2910764.png" alt="Real-World Education">
+            <h3>Real-World Education</h3>
+            <p>Develop problem-solving, communication, and analytical skills that employers value.</p>
+          </div>
+          <div class="why-card">
+            <img src="https://cdn-icons-png.flaticon.com/512/2910/2910767.png" alt="Dual Programming">
+            <h3>Dual Programming</h3>
+            <p>Earn college credit while finishing your high school requirements.</p>
+          </div>
+          <div class="why-card">
+            <img src="https://cdn-icons-png.flaticon.com/512/2910/2910773.png" alt="Exceptional Educators">
+            <h3>Exceptional Educators</h3>
+            <p>Our instructors are supported by ongoing professional development.</p>
+          </div>
+        </div>
+      </div>
+      <button onclick="window.location.href='https://emanoninstitute.org/student-registration/'" style="margin: 60px auto; display: block;" class="apply">Register Now</button>
+    </section>
+
+    <!-- COURSES - FIXED -->
+    <section id="courses">
+      <div class="container">
+        <h2 style="color: #fff;" class="section-title">Courses That Grow With You</h2>
+        <p style="color: #fff;" class="section-sub">Choose from our career-focused programs designed for success</p>
+
+        <div class="courses-grid">
+          <div class="course">
+            <img src="https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=800&q=80" alt="High School Diploma">
+            <div class="course-content">
+              <h3>High School Diploma</h3>
+              <p>Beginner | 15 Weeks | $30 | 11 Lessons | 227 Students</p>
+              <div class="course-rating">⭐⭐⭐⭐⭐</div>
+            </div>
+          </div>
+          <div class="course">
+            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80" alt="FREE English Class">
+            <div class="course-content">
+              <h3>FREE English Class</h3>
+              <p>All Levels | 30 Weeks | Free | 12 Lessons | 72 Students</p>
+              <div class="course-rating">⭐⭐⭐⭐⭐</div>
+            </div>
+          </div>
+          <div class="course">
+            <img src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=800&q=80" alt="Tutoring">
+            <div class="course-content">
+              <h3>Tutoring</h3>
+              <p>All Levels | 25 Weeks | $30 | 9 Lessons | 156 Students</p>
+              <div class="course-rating">⭐⭐⭐⭐⭐</div>
+            </div>
+          </div>
+        </div>
+        <div style="text-align:center; margin-top:30px;">
+          <a href="https://emanoninstitute.org/student-registration/" class="btn">Register Now</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- APPLY - FIXED -->
+    <section id="apply">
+      <div class="container">
+        <div class="apply-grid">
+          <div class="apply-content">
+            <h2>Start Your Journey With Us</h2>
+            <p>Our streamlined application process makes it easy to take the first step toward your future. Get personalized guidance every step of the way.</p>
+            
+            <div class="steps-container">
+              <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                  <h4>Complete Your Application</h4>
+                  <p>Fill out our simple form with your basic information.</p>
+                </div>
+              </div>
+              
+              <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                  <h4>Consult with Our Advisors</h4>
+                  <p>We'll contact you to discuss program options and answer questions.</p>
+                </div>
+              </div>
+              
+              <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                  <h4>Submit Required Documents</h4>
+                  <p>Upload any necessary paperwork with our assistance.</p>
+                </div>
+              </div>
+              
+              <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                  <h4>Begin Your Program</h4>
+                  <p>Start learning and working toward your goals!</p>
+                </div>
+              </div>
+            </div>
+            
+            <div class="support-note">
+              <p style="color: #fff;">Need help? <a href="#contact" style="color: #fff;">Contact our admissions team</a> for personalized assistance.</p>
+            </div>
+          </div>
+          
+          <div class="apply-form-container">
+            <div class="form-header">
+              <h3>Quick Application</h3>
+              <p>Get started in just a few minutes</p>
+            </div>
+            
+            <form id="quickApply">
+              <div class="form-group">
+                <label for="qname">Full Name</label>
+                <input id="qname" name="name" type="text" required placeholder="Your full name">
+              </div>
+              
+              <div class="form-group">
+                <label for="qemail">Email Address</label>
+                <input id="qemail" name="email" type="email" required placeholder="you@email.com">
+              </div>
+              
+              <div class="form-group">
+                <label for="qphone">Phone Number (Optional)</label>
+                <input id="qphone" name="phone" type="tel" placeholder="(123) 456-7890">
+              </div>
+              
+              <div class="form-group">
+                <label for="qcourse">Program of Interest</label>
+                <select id="qcourse" name="course" required>
+                  <option value="">Select a program</option>
+                  <option>High School Diploma</option>
+                  <option>English Language Program</option>
+                  <option>Tutoring & Academic Coaching</option>
+                  <option>Career Training Program</option>
+                  <option>Not sure yet - need guidance</option>
+                </select>
+              </div>
+              
+              <button type="submit" class="submit-btn">Start My Application</button>
+              
+              <div id="quickApplyMsg"></div>
+            </form>
+            
+            <div class="support-note">
+              <p>By submitting this form, you agree to our <a href="#">Privacy Policy</a> and consent to be contacted by Emanon Institute.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS - FIXED -->
+    <section id="testimonials">
+      <div class="container">
+        <h2 class="section-title">Success Stories</h2>
+        <p class="section-sub">Real students, real outcomes. Hear from those who've transformed their lives with Emanon Institute.</p>
+
+        <div class="testimonials-container">
+          <div class="testimonials-track">
+            <!-- Repeat testimonial cards -->
+            <div class="testimonial-card">
+              <p class="testimonial-text">"Emanon helped me earn my diploma and land a job in just 6 months."</p>
+              <div class="testimonial-author">
+                <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Maria J." class="author-avatar">
+                <div class="author-info"><h4>Maria J.</h4><p>Graduate, Medical Assistant</p></div>
+              </div>
+            </div>
+
+            <div class="testimonial-card">
+              <p class="testimonial-text">"The English class gave me the confidence to apply for college."</p>
+              <div class="testimonial-author">
+                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="James L." class="author-avatar">
+                <div class="author-info"><h4>James L.</h4><p>Student, Business Program</p></div>
+              </div>
+            </div>
+
+            <div class="testimonial-card">
+              <p class="testimonial-text">"I completed my high school diploma online while managing a part-time job."</p>
+              <div class="testimonial-author">
+                <img src="https://randomuser.me/api/portraits/men/22.jpg" alt="Ahmed K." class="author-avatar">
+                <div class="author-info"><h4>Ahmed K.</h4><p>Graduate, IT Specialist</p></div>
+              </div>
+            </div>
+
+            <div class="testimonial-card">
+              <p class="testimonial-text">"The tutors at Emanon were amazing and supportive."</p>
+              <div class="testimonial-author">
+                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Lisa M." class="author-avatar">
+                <div class="author-info"><h4>Lisa M.</h4><p>Student, Nursing Program</p></div>
+              </div>
+            </div>
+
+            <div class="testimonial-card">
+              <p class="testimonial-text">"Emanon's supportive environment made it possible to achieve my goals."</p>
+              <div class="testimonial-author">
+                <img src="https://randomuser.me/api/portraits/women/28.jpg" alt="Sophia R." class="author-avatar">
+                <div class="author-info"><h4>Sophia R.</h4><p>Graduate, Early Childhood Education</p></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-controls">
+            <button class="carousel-btn" id="prevTest"><i class="fas fa-chevron-left"></i></button>
+            <div class="carousel-dots"></div>
+            <button class="carousel-btn" id="nextTest"><i class="fas fa-chevron-right"></i></button>
+          </div>
+        </div>
+      </div>
+       <button onclick="window.location.href='https://emanoninstitute.org/student-registration/'" style="margin: 60px auto; display: block; background-color: #0F4D6B; color: #fff;" class="apply">Register Now</button>
+    </section>
+    
+    <!-- FAQ - FIXED -->
+    <div class="faq-container">
+      <div class="faq-header">
+        <h2>Frequently Asked Questions</h2>
+      </div>
+      
+      <div class="faq-content">
+        <div class="faq-intro">
+          <p>Find answers to common questions about CPR certification and instructor requirements</p>
+        </div>
+        
+        <div class="faq-list">
+          <div class="faq-item active">
+            <div class="faq-question">
+              <span>When will my certification expire, and how can I renew it?</span>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              <p>CPR certifications typically expire after two years. To renew, complete a refresher course and pass the exam. Start renewal 30 days before expiration.</p>
+            </div>
+          </div>
+          
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>How long do the CPR classes last?</span>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              <p>Class times are approximately 3 hrs.</p>
+            </div>
+          </div>
+          
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>What qualifications are needed to become a CPR instructor?</span>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              <p>To instruct people in CPR, CPR instructors must maintain current credentials. They also need to obtain a provider card if they intend to teach any lessons.</p>
+            </div>
+          </div>
+          
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>As a CPR instructor, what are your responsibilities?</span>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              <p>Teaching the class and ensuring that the students comprehend the material and can perform CPR correctly are the duties of a CPR instructor. As a CPR instructor, your responsibilities include also teaching individuals how to properly perform CPR, demonstrating techniques, providing feedback on skills, and ensuring participants understand the importance of life-saving procedures. Additionally, you will need to stay up to date on any changes in CPR guidelines and maintain a safe learning environment for all participants</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="faq-contact-section">
+          <h3>Can't find what you're looking for?</h3>
+          <p>Our certification specialists are ready to answer your questions and help you with your CPR training needs.</p>
+          <a href="https://emanoninstitute.org/student-registration/" class="faq-btn">
+            <i class="fas fa-envelope"></i>
+            Contact Us
+          </a>
+        </div>
+      </div>
+    </div>
+    
+    <!-- CONTACT - FIXED -->
+    <section id="contact">
+      <div class="container">
+        <h2 class="section-title">Contact & Support</h2>
+        <p class="section-sub">
+          Questions about admissions, courses, or funding? We're here to help.
+        </p>
+
+        <div class="contact-grid">
+
+          <!-- Left Card -->
+          <div class="card">
+            <h3>Our Locations</h3>
+            <p class="muted"><i class="fas fa-map-marker-alt"></i> 96-09 Springfield Blvd, Suite 201, Room 5 Queens Village NY 11429</p>
+            <p class="muted"><i class="fas fa-map-marker-alt"></i> 1799 Oakland Park Blvd, Ste 306B Oakland Park, Fl. 33311</p>
+
+            <iframe style="width: 100%; height: 160px; border:0;" 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3580.931661941883!2d-80.16887882392348!3d26.166354991764972!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88d9015d69f4f02d%3A0x8ffea2ead79d5e35!2s1799%20W%20Oakland%20Park%20Blvd%20%23306b%2C%20Oakland%20Park%2C%20FL%2033311%2C%20USA!5e0!3m2!1sen!2sbd!4v1758059943730!5m2!1sen!2sbd" loading="lazy"></iframe>
+
+            <hr style="margin:18px 0;border:none;border-top:1px solid #eef6fb">
+
+            <h3>Contact Info</h3>
+            <p class="muted"><i class="fas fa-phone"></i> (516) 515-3021</p>
+            <p class="muted"><i class="fas fa-envelope"></i> admissions@emanoninstitute.com</p>
+
+            <div style="margin-top:12px">
+              <a class="cta-btn" href="https://emanoninstitute.org/student-registration/">Register Now</a>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <form action="https://api.web3forms.com/submit" method="POST" class="contact-form">
+            <input type="hidden" name="access_key" value="a8aae444-9259-4bdd-a228-99884d606af7">
+
+            <label>Your Name</label>
+            <input type="text" name="name" required placeholder="Your name">
+
+            <label>Email</label>
+            <input type="email" name="email" required placeholder="you@email.com">
+
+            <label>Message</label>
+            <textarea name="message" required placeholder="How can we help?"></textarea>
+
+            <button type="submit">Talk to an Advisor</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA - FIXED -->
+    <section class="final-cta">
+      <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap">
+        <div>
+          <h3 style="margin:0;font-size:1.3rem">Ready to accelerate your future?</h3>
+          <p style="margin:6px 0 0;opacity:0.95">Limited seats available — apply now to secure your spot.</p>
+        </div>
+        <div>
+          <a href="https://emanoninstitute.org/student-registration/" class="cta-btn" style="background:white;color:var(--primary)">Register Now</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER - FIXED -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-about">
+          <h3 style="color:var(--accent);margin:0 0 8px">Emanon Institute</h3>
+          <p class="small">Building futures through accessible education and career-ready programs.</p>
+          <div style="margin-top:12px;display:flex;gap:10px; justify-content: center;">
+            <a href="#" title="facebook" aria-label="facebook" style="color:#e6eef5"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" title="twitter" aria-label="twitter" style="color:#e6eef5"><i class="fab fa-twitter"></i></a>
+            <a href="#" title="instagram" aria-label="instagram" style="color:#e6eef5"><i class="fab fa-instagram"></i></a>
+            <a href="#" title="linkedin" aria-label="linkedin" style="color:#e6eef5"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <div>
+            <h4 style="color:var(--accent);margin-bottom:10px">Programs</h4>
+            <a href="#" class="small">High School Diploma</a><br>
+            <a href="#" class="small">English Language</a><br>
+            <a href="#" class="small">Career Training</a>
+          </div>
+          <div>
+            <h4 style="color:var(--accent);margin-bottom:10px">Resources</h4>
+            <a href="#" class="small">Admissions</a><br>
+            <a href="#" class="small">Financial Aid</a><br>
+            <a href="#" class="small">Career Services</a>
+          </div>
+          <div>
+            <h4 style="color:var(--accent);margin-bottom:10px">Contact</h4>
+            <div class="small"><i class="fas fa-phone"></i>  (516) 515-3021 </div>
+            <div class="small" style="margin-top:6px"><i class="fas fa-envelope"></i> admissions@emanoninstitute.com</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:22px;border-top:1px solid rgba(255,255,255,0.06);padding-top:14px" class="center small">
+        &copy; <span id="year"></span> Emanon Institute. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle - FIXED
+    const hamburger = document.querySelector('.hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+    
+    hamburger.addEventListener('click', function() {
+      const isExpanded = hamburger.getAttribute('aria-expanded') === 'true';
+      hamburger.setAttribute('aria-expanded', !isExpanded);
+      mobileNav.classList.toggle('active');
+      
+      // Change icon
+      const icon = hamburger.querySelector('i');
+      if (mobileNav.classList.contains('active')) {
+        icon.classList.remove('fa-bars');
+        icon.classList.add('fa-times');
+      } else {
+        icon.classList.remove('fa-times');
+        icon.classList.add('fa-bars');
+      }
+    });
+
+    // Close mobile menu when clicking on a link
+    mobileNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileNav.classList.remove('active');
+        hamburger.setAttribute('aria-expanded', 'false');
+        const icon = hamburger.querySelector('i');
+        icon.classList.remove('fa-times');
+        icon.classList.add('fa-bars');
+      });
+    });
+
+    // Close mobile menu when clicking outside
+    document.addEventListener('click', function(event) {
+      if (!event.target.closest('.header-inner') && mobileNav.classList.contains('active')) {
+        mobileNav.classList.remove('active');
+        hamburger.setAttribute('aria-expanded', 'false');
+        const icon = hamburger.querySelector('i');
+        icon.classList.remove('fa-times');
+        icon.classList.add('fa-bars');
+      }
+    });
+
+    // Smooth scroll for anchors
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', function(e){
+        const href = this.getAttribute('href');
+        if(!href || href === '#') return;
+        const target = document.querySelector(href);
+        if(target){
+          e.preventDefault();
+          const offset = 70;
+          const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+          window.scrollTo({top, behavior:'smooth'});
+          // close mobile nav
+          if(window.innerWidth < 768){
+            mobileNav.classList.remove('active');
+            hamburger.setAttribute('aria-expanded','false');
+            const icon = hamburger.querySelector('i');
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+          }
+        }
+      });
+    });
+
+    // Testimonials slider
+    document.addEventListener('DOMContentLoaded', () => {
+      const track = document.querySelector('.testimonials-track');
+      const cards = document.querySelectorAll('.testimonial-card');
+      const prevBtn = document.getElementById('prevTest');
+      const nextBtn = document.getElementById('nextTest');
+      const dotsContainer = document.querySelector('.carousel-dots');
+
+      let currentIndex = 0;
+      const totalCards = cards.length;
+      let cardsPerView = window.innerWidth >= 992 ? 3 : window.innerWidth >= 768 ? 2 : 1;
+
+      // Create dots
+      const totalDots = Math.ceil(totalCards / cardsPerView);
+      for(let i=0;i<totalDots;i++){
+        const dot = document.createElement('div');
+        dot.classList.add('dot');
+        if(i===0) dot.classList.add('active');
+        dot.dataset.index=i;
+        dotsContainer.appendChild(dot);
+        dot.addEventListener('click', ()=> {
+          currentIndex=i;
+          updateCarousel();
+        });
+      }
+      const dots = document.querySelectorAll('.dot');
+
+      function updateCarousel(){
+        cardsPerView = window.innerWidth >= 992 ? 3 : window.innerWidth >= 768 ? 2 : 1;
+        const moveX = (100 / cardsPerView) * currentIndex;
+        track.style.transform = `translateX(-${moveX}%)`;
+        dots.forEach(dot=>dot.classList.remove('active'));
+        if(dots[currentIndex]) dots[currentIndex].classList.add('active');
+      }
+
+      nextBtn.addEventListener('click', ()=>{
+        if(currentIndex < totalDots -1) currentIndex++;
+        else currentIndex=0;
+        updateCarousel();
+      });
+      prevBtn.addEventListener('click', ()=>{
+        if(currentIndex >0) currentIndex--;
+        else currentIndex=totalDots-1;
+        updateCarousel();
+      });
+
+      window.addEventListener('resize', updateCarousel);
+
+      // Auto rotation
+      let autoRotate = setInterval(()=>{
+        nextBtn.click();
+      }, 5000);
+
+      const container = document.querySelector('.testimonials-container');
+      container.addEventListener('mouseenter', ()=> clearInterval(autoRotate));
+      container.addEventListener('mouseleave', ()=> autoRotate = setInterval(()=>nextBtn.click(),5000));
+
+      updateCarousel();
+    });
+
+    // Quick apply form
+    document.getElementById('quickApply').addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = this.name.value.trim();
+      const email = this.email.value.trim();
+      const course = this.course.value;
+      const msg = document.getElementById('quickApplyMsg');
+      if(!name || !email || !course){
+        msg.style.display='block'; 
+        msg.className = 'error';
+        msg.textContent='Please complete all required fields.';
+        return;
+      }
+      // simulate successful submission
+      msg.style.display='block'; 
+      msg.className = 'success';
+      msg.innerHTML='<strong>Thank you for your application!</strong><br>We will contact you within 24 hours to discuss next steps.';
+      this.reset();
+      
+      // Hide message after 5 seconds
+      setTimeout(() => {
+        msg.style.display = 'none';
+      }, 5000);
+    });
+
+    // FAQ functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const faqItems = document.querySelectorAll('.faq-item');
+      
+      function toggleFAQ(item) {
+        const isActive = item.classList.contains('active');
+        
+        // Close all items
+        faqItems.forEach(i => i.classList.remove('active'));
+        
+        // Open clicked item if it wasn't already active
+        if (!isActive) {
+          item.classList.add('active');
+        }
+      }
+      
+      // Add click event to each FAQ item
+      faqItems.forEach(item => {
+        const question = item.querySelector('.faq-question');
+        
+        question.addEventListener('click', () => {
+          toggleFAQ(item);
+        });
+      });
+    });
+
+    // Contact form
+    document.querySelector(".contact-form").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const form = this;
+      const msgDiv = document.createElement("div");
+      msgDiv.id = "contactMsg";
+      msgDiv.style.display = "block";
+      msgDiv.innerHTML = "Sending...";
+      form.appendChild(msgDiv);
+
+      fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          body: new FormData(form)
+      })
+      .then(res => res.json())
+      .then(data => {
+          if(data.success){
+              msgDiv.innerHTML = "✅ Message sent successfully!";
+              form.reset();
+          } else {
+              msgDiv.innerHTML = "❌ Something went wrong. Please try again.";
+          }
+      })
+      .catch(() => {
+          msgDiv.innerHTML = "❌ Failed to send. Check your internet connection.";
+      });
+    });
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
